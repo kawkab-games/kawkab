@@ -13,13 +13,9 @@
 :root{--gold:#ffc83d;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 *{box-sizing:border-box}
 body{margin:0;background:#14101c;color:#f4efe6;font-family:'Cairo','Segoe UI',Tahoma,sans-serif;text-align:center;-webkit-tap-highlight-color:transparent}
-canvas{width:min(100%,1200px,max(280px,calc((100vh - 230px)*1.7778)));width:min(100%,1200px,max(280px,calc((100dvh - 230px)*1.7778)));aspect-ratio:16/9;height:auto;background:#000;display:block;margin:8px auto;touch-action:none;border-radius:10px;box-shadow:0 8px 30px rgba(0,0,0,.55)}
-.pad{display:flex;gap:8px;justify-content:center;margin:6px}
 button{font-family:inherit;font-size:22px;padding:12px 20px;border:0;border-radius:10px;background:#3a3a44;color:#fff;cursor:pointer}
 p{margin:4px 10px;font-size:14px;opacity:.8}
 [hidden]{display:none!important}
-#game{padding:6px 8px 20px}
-#game.nopad .pad.tc{display:none!important}
 .sm{font-size:16px;padding:8px 16px}
 
 /* ===== الشاشات ===== */
@@ -94,6 +90,46 @@ input[type=range]{width:170px;accent-color:#ffc83d}
 .wc.shake{animation:shk .35s}@keyframes shk{25%{transform:translateX(-7px)}75%{transform:translateX(7px)}}
 body:has(#game:not([hidden])) .bgl{display:none}
 .bgl{position:fixed;inset:-2%;z-index:-1;background-size:cover;background-position:center;opacity:0;transition:opacity 2.5s ease-in-out;filter:brightness(.7) saturate(1.1);pointer-events:none}
+
+/* ===== شاشة اللعبة ===== */
+#game{direction:ltr;position:fixed;inset:0;z-index:5;background:#000;display:flex;align-items:center;justify-content:center;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+#game.rot{inset:auto;top:0;left:0;width:100vh;width:100dvh;height:100vw;height:100dvw;transform-origin:0 0;transform:rotate(90deg) translateY(-100%)}
+#stage{position:relative;flex:none}
+#c{width:100%;height:100%;display:block;background:#000;touch-action:none}
+body:has(#game:not([hidden])){overflow:hidden}
+.gbtn{position:absolute;top:6px;right:6px;width:40px;height:40px;padding:0;border-radius:50%;font-size:22px;line-height:1;background:rgba(0,0,0,.35);border:1px solid rgba(255,255,255,.35);color:#fff;opacity:.75;z-index:12}
+.gbtn:hover{opacity:1}
+.ctl{display:none;position:absolute;z-index:10}
+#game.touch.m-joy #joy{display:block}
+#game.touch.m-btn #bset,#game.touch.m-btn #bjump{display:flex}
+#game.touch:not(.m-hide) #pad2{display:flex}
+#joy{left:max(20px,env(safe-area-inset-left));bottom:max(16px,env(safe-area-inset-bottom));width:132px;height:132px;border-radius:50%;background:rgba(255,255,255,.09);border:2px solid rgba(255,255,255,.25);touch-action:none}
+#joy .ja{position:absolute;font-style:normal;color:rgba(255,255,255,.45);font-size:15px;line-height:1;pointer-events:none}
+#joy .l{left:9px;top:50%;margin-top:-8px}#joy .r{right:9px;top:50%;margin-top:-8px}#joy .u{top:8px;left:50%;margin-left:-8px}
+#knob{position:absolute;left:50%;top:50%;width:58px;height:58px;margin:-29px 0 0 -29px;border-radius:50%;background:rgba(255,255,255,.28);border:2px solid rgba(255,255,255,.6);display:flex;align-items:center;justify-content:center;pointer-events:none;transition:transform .06s}
+#bset{left:max(20px,env(safe-area-inset-left));bottom:max(16px,env(safe-area-inset-bottom));gap:14px}
+#bjump{right:max(24px,env(safe-area-inset-right));bottom:max(20px,env(safe-area-inset-bottom))}
+.ctl button{width:72px;height:72px;padding:0;border-radius:50%;font-size:28px;line-height:1;background:rgba(255,255,255,.12);border:2px solid rgba(255,255,255,.32);color:rgba(255,255,255,.8);touch-action:none}
+.ctl button:active{background:rgba(255,255,255,.3)}
+#bjump button{width:92px;height:92px;font-size:34px}
+#pad2{left:50%;transform:translateX(-50%);bottom:max(16px,env(safe-area-inset-bottom));gap:10px}
+#pad2 button{width:52px;height:52px;font-size:20px}
+#gmenu{position:absolute;inset:0;z-index:20;background:rgba(8,4,16,.72);display:flex;align-items:center;justify-content:center;padding:10px}
+.gm{direction:rtl;width:min(400px,100%);max-height:100%;overflow:auto;background:rgba(24,16,38,.97);border:1px solid rgba(255,255,255,.18);border-radius:16px;padding:12px;text-align:center}
+.gm h3{margin:0 0 8px;font-family:'Lalezar','Cairo',sans-serif;font-weight:400;font-size:24px;color:var(--gold)}
+.mgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.mgrid .mb{font-size:14px;padding:9px 8px}
+.mgrid .full{grid-column:1/-1}
+.seg{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:8px}
+.seg button{font-size:13px;padding:9px 4px;border-radius:10px;background:rgba(255,255,255,.1);border:2px solid transparent}
+.seg button.on{border-color:#ffc83d;background:rgba(255,200,61,.2)}
+.mlabel{font-size:12px;opacity:.7;margin:4px 0}
+#game:not(.touch) .mctl{display:none}
+#game.touch .mhelp{display:none}
+.mb.danger{border-color:#ff8a80;background:linear-gradient(180deg,#ff5d52,#c62828)}
+#gtoast{position:absolute;bottom:16%;left:50%;transform:translateX(-50%);z-index:15;background:rgba(0,0,0,.72);color:#fff;padding:8px 16px;border-radius:99px;font-size:14px;pointer-events:none;white-space:nowrap;max-width:94%;direction:rtl}
+/* ===== غرفة الأونلاين ===== */
+.rcode{display:inline-block;margin:10px auto 4px;padding:6px 22px;font-family:'Lalezar','Cairo',sans-serif;font-size:clamp(40px,12vw,64px);letter-spacing:8px;color:#ffd54a;background:rgba(0,0,0,.4);border:2px dashed rgba(255,213,74,.6);border-radius:14px;user-select:all;direction:ltr}
 </style>
 <script src="https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js"></script>
 </head>
@@ -142,8 +178,16 @@ body:has(#game:not([hidden])) .bgl{display:none}
 <div id="online" class="scr bgd" hidden>
  <div class="page">
   <div class="bar"><button class="back" data-go="home">→ رجوع</button><h2>اللعب أونلاين</h2></div>
-  <div class="panel"><h3>أنشئ غرفة وأعطِ الرمز لصديقك</h3>
-   <button class="mb" id="mk" style="margin-top:8px"><i>🏠</i> إنشاء غرفة</button></div>
+  <div class="panel" style="text-align:center"><h3>أنشئ غرفة وأعطِ الرمز لصديقك</h3>
+   <button class="mb" id="mk" style="margin:8px auto 0"><i>🏠</i> إنشاء غرفة</button>
+   <div id="roomBox" hidden>
+    <div class="help">رمز غرفتك:</div>
+    <div class="rcode" id="rcode">----</div>
+    <p class="help">أعطِ الرمز لصديقك وخلّي هالصفحة مفتوحة، اللعبة بتبدأ لحالها أول ما ينضم ✅</p>
+    <div class="row" style="justify-content:center;gap:8px;border:0"><button class="mb" id="cpCode" style="padding:9px 18px"><i>📋</i> نسخ الرمز</button><button class="mb" id="cpLink" style="padding:9px 18px"><i>🔗</i> نسخ رابط الدعوة</button></div>
+    <p class="help" id="waitMsg" style="color:#ffd54a;font-size:15px">⏳ بانتظار صديقك...</p>
+    <button class="mb" id="cancelRoom" style="margin:6px auto 0;padding:8px 18px"><i>✖</i> إلغاء الغرفة</button>
+   </div></div>
   <div class="panel"><h3>أو انضم إلى غرفة صديقك</h3>
    <div class="row" style="justify-content:center"><input class="txt" id="code" placeholder="رمز الغرفة" maxlength="8" autocomplete="off"><button class="mb" id="jn" style="padding:10px 22px;font-size:18px"><i>🚪</i> انضمام</button></div></div>
   <p class="help" id="onst"></p>
@@ -167,8 +211,8 @@ body:has(#game:not([hidden])) .bgl{display:none}
    <div class="row"><label>أسماء الدول فوق الشخصيات</label><div class="sw"><input type="checkbox" id="sNames"><span></span></div></div>
   </div>
   <div class="panel"><h3>📱 الشاشة</h3>
-   <div class="row"><label>أزرار اللمس<small>أزرار الحركة والقفز على الشاشة</small></label>
-    <select id="sPad"><option value="on">إظهار</option><option value="off">إخفاء</option><option value="auto">تلقائي (للأجهزة اللمسية)</option></select></div>
+   <div class="row"><label>أدوات التحكم باللمس<small>للتلفون: عصا تحكم، أو أزرار، أو إخفاء (اسحب بالشاشة للحركة واضغط للقفز)</small></label>
+    <select id="sPad"><option value="joy">🕹 عصا تحكم</option><option value="btn">◀ ▶ أزرار</option><option value="hide">🚫 إخفاء</option></select></div>
   </div>
   <button class="mb" id="sReset" style="margin:0 auto;width:min(340px,100%)"><i>↺</i> إعادة الإعدادات الافتراضية</button>
  </div>
@@ -187,14 +231,25 @@ body:has(#game:not([hidden])) .bgl{display:none}
 
 <!-- ===== اللعبة ===== -->
 <div id="game" hidden>
-<canvas id="c" width="1600" height="900"></canvas>
-<div class="pad tc">
-<button id="bl">◀</button><button id="bj">⤒</button><button id="br">▶</button><button id="bs">⇄</button>
-</div>
-<div class="pad tc" id="pad2" hidden><span>لاعب 2:</span><button id="bl2">◀</button><button id="bj2">⤤</button><button id="br2">▶</button></div>
-<p>الأسهم أو A/D للحركة · W أو مسافة للقفز · Tab أو 1-7 لتبديل الشخصية · الباقي يتبعك (وأحياناً يخونك 😅)</p>
-<p id="rc"></p>
-<div class="pad"><button id="bm" class="sm">☰ القائمة</button><button id="gSet" class="sm">⚙️ الإعدادات</button></div>
+<div id="stage"><canvas id="c" width="1600" height="900"></canvas><button id="gear" class="gbtn" aria-label="القائمة">⚙</button></div>
+<div id="joy" class="ctl"><i class="ja l">◀</i><i class="ja r">▶</i><i class="ja u">▲</i><div id="knob"><svg viewBox="0 0 24 24" width="28" height="28" fill="#fff" opacity=".9"><path d="M12 1.5l3.8 4.4H8.2zM12 22.5l-3.8-4.4h7.6zM1.5 12l4.4-3.8v7.6zM22.5 12l-4.4 3.8V8.2z"/><circle cx="12" cy="12" r="2.4"/></svg></div></div>
+<div id="bset" class="ctl"><button id="bl">◀</button><button id="br">▶</button></div>
+<div id="bjump" class="ctl"><button id="bj">⤒</button></div>
+<div id="pad2" class="ctl" hidden><button id="bl2">◀</button><button id="bj2">⤤</button><button id="br2">▶</button></div>
+<div id="gtoast" hidden></div>
+<div id="gmenu" hidden><div class="gm">
+ <h3>القائمة</h3>
+ <div class="mctl"><div class="mlabel">أدوات التحكم</div>
+  <div class="seg" id="cseg"><button data-m="joy">🕹 عصا</button><button data-m="btn">◀ ▶ أزرار</button><button data-m="hide">🚫 إخفاء</button></div></div>
+ <div class="mgrid">
+  <button class="mb full main" id="mResume"><i>▶</i> متابعة اللعب</button>
+  <button class="mb" id="mSwitch"><i>⇄</i> تبديل الشخصية</button>
+  <button class="mb" id="mFull"><i>⛶</i> ملء الشاشة</button>
+  <button class="mb" id="mSet"><i>⚙️</i> الإعدادات</button>
+  <button class="mb danger" id="mExit"><i>🚪</i> خروج من اللعبة</button>
+ </div>
+ <p class="help mhelp">⌨️ الأسهم أو A/D للحركة · W أو مسافة للقفز · Tab أو 1-7 لتبديل الشخصية · Esc للقائمة</p>
+</div></div>
 </div>
 
 <script>
@@ -290,10 +345,11 @@ const JOIM=new Image();JOIM.src=IMG_JO;LEVELS.forEach(l=>{if(l.img===IMG_JO)l.im
 document.documentElement.style.setProperty('--bg','url("'+IMG_JO+'")');
 
 /* ===== الإعدادات (تُحفظ في المتصفح) ===== */
-const DEF={snd:1,vol:60,time:60,trait:2,names:1,pad:'on'};
+const DEF={snd:1,vol:60,time:60,trait:2,names:1,pad:'joy'};
 const TRP=[0,0.0007,0.0015,0.004];
 let ST=Object.assign({},DEF);
 try{Object.assign(ST,JSON.parse(localStorage.getItem('kawkab-settings')||'{}'))}catch(e){}
+if(!['joy','btn','hide'].includes(ST.pad))ST.pad=(ST.pad==='off'?'hide':'joy');
 const saveST=()=>{try{localStorage.setItem('kawkab-settings',JSON.stringify(ST))}catch(e){}};
 
 /* ===== المؤثرات الصوتية ===== */
@@ -402,7 +458,7 @@ function draw(){g.setTransform(cv.width/W,0,0,cv.height/H,0,0);
  if(LIFEIM.naturalWidth){const lh=46,lw=lh*LIFEIM.naturalWidth/LIFEIM.naturalHeight,tx='× '+LIV;g.drawImage(LIFEIM,10,6,lw,lh);g.font='bold 34px Tahoma';g.textAlign='left';g.strokeText(tx,lw+18,42);g.fillStyle=LIV<=1?'#ff5252':'#fff';g.fillText(tx,lw+18,42)}
  if(LIV<=1){const wt='⚠️ تحذير: آخر روح!';g.font='bold 18px Tahoma';g.textAlign='left';g.fillStyle=Math.floor(performance.now()/350)%2?'#ff5252':'#ffeb3b';g.strokeText(wt,12,78);g.fillText(wt,12,78)}
  const ts=isFinite(t)?Math.ceil(t/60):'∞';g.textAlign='center';g.font='bold 34px Tahoma';g.fillStyle=(isFinite(t)&&t<600)?'#ff5252':'#fff';g.strokeText('⏱ '+ts,W/2,42);g.fillText('⏱ '+ts,W/2,42);
- if(COINIM.naturalWidth){const gt='× '+GOLD,ch=42,cw=ch*COINIM.naturalWidth/COINIM.naturalHeight;g.font='bold 34px Tahoma';g.textAlign='right';const tw=g.measureText(gt).width;g.drawImage(COINIM,W-10-tw-cw-8,6,cw,ch);g.fillStyle='#ffd54a';g.strokeText(gt,W-10,42);g.fillText(gt,W-10,42)}
+ if(COINIM.naturalWidth){const gt='× '+GOLD,ch=42,cw=ch*COINIM.naturalWidth/COINIM.naturalHeight;g.font='bold 34px Tahoma';g.textAlign='right';const tw=g.measureText(gt).width;g.drawImage(COINIM,W-64-tw-cw-8,6,cw,ch);g.fillStyle='#ffd54a';g.strokeText(gt,W-64,42);g.fillText(gt,W-64,42)}
  g.restore();
  if(msgT>0){g.textAlign='center';g.font='bold 24px Tahoma';const mw=g.measureText(msg).width;if(mw>760)g.font='bold '+Math.floor(24*760/mw)+'px Tahoma';g.strokeStyle='#000';g.lineWidth=5;g.strokeText(msg,W/2,80);g.fillStyle='#fff';g.fillText(msg,W/2,80)}
   if(dd>0){g.fillStyle='rgba(120,0,0,'+Math.min(.5,dd/150)+')';g.fillRect(0,0,W,H);g.textAlign='center';g.strokeStyle='#000';g.lineWidth=6;g.font='bold 54px Tahoma';g.strokeText((ddt||'💀 انقتلتوا! 💀'),W/2,210);g.fillStyle='#fff';g.fillText((ddt||'💀 انقتلتوا! 💀'),W/2,210);g.font='bold 22px Tahoma';g.strokeText((LIV<=1?'خلصت أرواحكم! رجوع للمرحلة الأولى 💔':'وين رايحين؟ رجوع للمرحلة السابقة 😂'),W/2,255);g.fillText((LIV<=1?'خلصت أرواحكم! رجوع للمرحلة الأولى 💔':'وين رايحين؟ رجوع للمرحلة السابقة 😂'),W/2,255)}
@@ -411,17 +467,42 @@ function loop(){if(ONL==='guest')net();else{if(ONL==='host'){const gp=RM.peers()
 function sw(i){const n=P.length;for(let t=0;t<n;t++){const k=((i%n)+n+t)%n;if(!HUM.includes(k)){HUM[0]=k;act=k;return}}}
 addEventListener('keydown',e=>{
  if($('game').hidden)return;
+ if(e.key==='Escape'){$('gmenu').hidden?openMenu():closeMenu();return}
+ if(!$('gmenu').hidden)return;
  if(['ArrowUp','ArrowDown','ArrowLeft','ArrowRight',' ','Tab'].includes(e.key))e.preventDefault();
  K[e.key.length===1?e.key.toLowerCase():e.key]=1;if(e.code&&e.code.slice(0,3)==='Key')K[e.code.slice(3).toLowerCase()]=1;
  if(e.key==='Tab')sw(act+1);
  if(e.key>='1'&&e.key<='7')sw(+e.key-1);
 });
 addEventListener('keyup',e=>{K[e.key.length===1?e.key.toLowerCase():e.key]=0;if(e.code&&e.code.slice(0,3)==='Key')K[e.code.slice(3).toLowerCase()]=0});
-const hold=(id,f)=>{const b=$(id);
- b.addEventListener('pointerdown',e=>{e.preventDefault();K[f]=1});
- ['pointerup','pointerleave','pointercancel'].forEach(v=>b.addEventListener(v,()=>K[f]=0))};
-hold('bl','L');hold('br','R');hold('bj','J');hold('bl2','ArrowLeft');hold('br2','ArrowRight');hold('bj2','ArrowUp');
-$('bs').addEventListener('click',()=>sw(act+1));
+const isTouch=('ontouchstart' in window)||navigator.maxTouchPoints>0;
+const JSRC={};const setJ=(s,v)=>{JSRC[s]=!!v;K.J=Object.values(JSRC).some(Boolean)?1:0};
+const tapJump=()=>{setJ('tap',true);setTimeout(()=>setJ('tap',false),130)};
+const hold=(id,f,src)=>{const b=$(id),set=v=>src?setJ(src,v):(K[f]=v?1:0);
+  b.addEventListener('pointerdown',e=>{e.preventDefault();set(1)});
+  ['pointerup','pointerleave','pointercancel'].forEach(v=>b.addEventListener(v,()=>set(0)))};
+hold('bl','L');hold('br','R');hold('bj','J','btn');hold('bl2','ArrowLeft');hold('br2','ArrowRight');hold('bj2','ArrowUp');
+let ROT=false;
+const toLocal=(dx,dy)=>ROT?[dy,-dx]:[dx,dy];
+/* عصا التحكم */
+(function(){const base=$('joy'),knob=$('knob'),R=44;let pid=null;
+ function move(e){const r=base.getBoundingClientRect();let [dx,dy]=toLocal(e.clientX-(r.left+r.width/2),e.clientY-(r.top+r.height/2));const d=Math.hypot(dx,dy);if(d>R){dx*=R/d;dy*=R/d}
+  knob.style.transform='translate('+dx+'px,'+dy+'px)';K.L=dx<-12?1:0;K.R=dx>12?1:0;setJ('joy',dy<-26)}
+ function end(){pid=null;knob.style.transform='';K.L=0;K.R=0;setJ('joy',false)}
+ base.addEventListener('pointerdown',e=>{e.preventDefault();pid=e.pointerId;try{base.setPointerCapture(pid)}catch(_){}move(e)});
+ base.addEventListener('pointermove',e=>{if(e.pointerId===pid)move(e)});
+ ['pointerup','pointercancel','lostpointercapture'].forEach(v=>base.addEventListener(v,e=>{if(e.pointerId===pid)end()}));
+})();
+/* لمس الشاشة نفسها: كبسة = قفز، وبوضع الإخفاء السحب = حركة */
+(function(){const G=$('game');let tp=null;const hid=()=>G.classList.contains('m-hide');
+ G.addEventListener('pointerdown',e=>{if(e.pointerType==='mouse'||tp||e.target.closest('.ctl,#gear,#gmenu'))return;
+  tp={id:e.pointerId,x:e.clientX,y:e.clientY,t:performance.now(),mv:0};if(!hid())tapJump()});
+ G.addEventListener('pointermove',e=>{if(!tp||e.pointerId!==tp.id)return;const[dx,dy]=toLocal(e.clientX-tp.x,e.clientY-tp.y);tp.mv=Math.max(tp.mv,Math.hypot(dx,dy));
+  if(hid()){K.L=dx<-18?1:0;K.R=dx>18?1:0;setJ('swipe',dy<-40)}});
+ const up=e=>{if(!tp||e.pointerId!==tp.id)return;if(hid()){if(tp.mv<14&&performance.now()-tp.t<300)tapJump();K.L=0;K.R=0;setJ('swipe',false)}tp=null};
+ G.addEventListener('pointerup',up);G.addEventListener('pointercancel',up);
+ G.addEventListener('contextmenu',e=>e.preventDefault());
+})();
 
 /* ===== واجهة اختيار الشخصيات ===== */
 const TR=['قائد جدي بس ما حدا بسمع له','يضحك ويفتح كل مشكلة بنكتة','هادي وحكيم، بس لما ينفجر ما حدا يوقفه','أنيق ومتفلسف، ما بقفز إلا قدام الكاميرا','غني وسريع ويحب تخطي المراحل','صامد ومتفائل، قلب الفريق'];
@@ -441,17 +522,33 @@ for(let i=0;i<22;i++){const e=document.createElement('span');e.className='ember'
 
 /* ===== التنقل بين الشاشات ===== */
 const SCR=['home','chars','online','settings','world'];
-function go(id){SCR.forEach(s=>$(s).hidden=s!==id);$('game').hidden=true;window.scrollTo(0,0)}
-function applyPad(){const touch=('ontouchstart' in window)||(navigator.maxTouchPoints>0);const show=ST.pad==='on'||(ST.pad==='auto'&&touch);$('game').classList.toggle('nopad',!show)}
-function showGame(v){SCR.forEach(s=>$(s).hidden=true);if(!v)go('home');$('game').hidden=!v;$('pad2').hidden=!(v&&NH>=2&&!ONL);applyPad()}
+let waitingRoom=false,connecting=false;
+function go(id){if(waitingRoom&&id!=='online')cancelRoom();SCR.forEach(s=>$(s).hidden=s!==id);$('game').hidden=true;window.scrollTo(0,0)}
+function applyPad(){const G=$('game'),m=['joy','btn','hide'].includes(ST.pad)?ST.pad:'joy';G.classList.toggle('touch',isTouch);['joy','btn','hide'].forEach(x=>G.classList.toggle('m-'+x,m===x));document.querySelectorAll('#cseg button').forEach(b=>b.classList.toggle('on',b.dataset.m===m))}
+function layoutGame(){const G=$('game');if(G.hidden)return;const rot=isTouch&&innerHeight>innerWidth;G.classList.toggle('rot',rot);ROT=rot;
+ const gw=G.clientWidth,gh=G.clientHeight;let w=gw,h=w*9/16;if(h>gh){h=gh;w=h*16/9}const st=$('stage');st.style.width=Math.floor(w)+'px';st.style.height=Math.floor(h)+'px'}
+addEventListener('resize',layoutGame);addEventListener('orientationchange',()=>setTimeout(layoutGame,150));document.addEventListener('fullscreenchange',()=>setTimeout(layoutGame,100));
+function lockLand(){if(!isTouch)return;try{const el=document.documentElement,rq=el.requestFullscreen||el.webkitRequestFullscreen;const lk=()=>{if(screen.orientation&&screen.orientation.lock)screen.orientation.lock('landscape').catch(()=>{})};
+ if(rq&&!document.fullscreenElement){const r=rq.call(el);if(r&&r.then)r.then(lk).catch(()=>{})}else lk()}catch(e){}}
+function unlockLand(){try{if(document.fullscreenElement&&document.exitFullscreen)document.exitFullscreen().catch(()=>{});if(screen.orientation&&screen.orientation.unlock)screen.orientation.unlock()}catch(e){}}
+function toast(m){const t=$('gtoast');t.textContent=m;t.hidden=false;clearTimeout(toast.h);toast.h=setTimeout(()=>t.hidden=true,3800)}
+function showGame(v){SCR.forEach(s=>$(s).hidden=true);if(!v)go('home');$('game').hidden=!v;$('gmenu').hidden=true;$('pad2').hidden=!(v&&NH>=2&&!ONL);applyPad();if(v){layoutGame();lockLand()}else unlockLand()}
 document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>go(b.dataset.go));
 $('goChars').onclick=()=>go('chars');
 $('goOnline').onclick=()=>go('online');
 $('goSet').onclick=()=>{SETFROM='home';go('settings')};
-$('gSet').onclick=()=>{SETFROM='game';PZ=!ONL;Object.keys(K).forEach(k=>K[k]=0);$('game').hidden=true;SCR.forEach(s=>$(s).hidden=s!=='settings');window.scrollTo(0,0)};
 $('setBack').onclick=()=>{if(SETFROM==='game'){PZ=false;showGame(true)}else go('home')};
 $('play').onclick=()=>{go('world');renderWorld()};
-$('bm').onclick=()=>{PZ=false;showGame(false);if(RM){RM.leave().catch(()=>{});RM=null;ONL=null}};
+function exitGame(){PZ=false;$('gmenu').hidden=true;showGame(false);if(RM){RM.leave().catch(()=>{});RM=null;ONL=null}}
+function openMenu(){if($('game').hidden)return;PZ=!ONL;Object.keys(K).forEach(k=>K[k]=0);Object.keys(JSRC).forEach(k=>JSRC[k]=false);$('gmenu').hidden=false}
+function closeMenu(){$('gmenu').hidden=true;PZ=false}
+$('gear').onclick=openMenu;$('mResume').onclick=closeMenu;
+$('mSwitch').onclick=()=>{sw(act+1);closeMenu()};
+$('mFull').onclick=()=>{const d=document,el=d.documentElement;if(d.fullscreenElement)d.exitFullscreen();else if(el.requestFullscreen)el.requestFullscreen().then(()=>{if(isTouch&&screen.orientation&&screen.orientation.lock)screen.orientation.lock('landscape').catch(()=>{})}).catch(()=>{})};
+$('mFull').hidden=!(document.fullscreenEnabled||document.webkitFullscreenEnabled);
+$('mSet').onclick=()=>{SETFROM='game';PZ=!ONL;Object.keys(K).forEach(k=>K[k]=0);$('gmenu').hidden=true;$('game').hidden=true;SCR.forEach(s=>$(s).hidden=s!=='settings');window.scrollTo(0,0)};
+$('mExit').onclick=exitGame;
+document.querySelectorAll('#cseg button').forEach(b=>b.onclick=()=>{ST.pad=b.dataset.m;saveST();syncST();applyPad();Object.keys(K).forEach(k=>K[k]=0);closeMenu();if(ST.pad==='hide')toast('اسحب بإصبعك يمين/يسار للحركة، ولفوق أو كبسة بالشاشة للقفز')});
 
 /* ===== واجهة الإعدادات ===== */
 function syncST(){$('sSnd').checked=!!ST.snd;$('sVol').value=ST.vol;$('sTime').value=String(ST.time);$('sTrait').value=String(ST.trait);$('sNames').checked=!!ST.names;$('sPad').value=ST.pad}
@@ -478,7 +575,7 @@ function renderWorld(m){const w=$('wgrid');w.innerHTML='';$('wmsg').textContent=
  COUNTRIES.forEach((C,i)=>{const open=i<=PRG&&C.lv.length>0,d=document.createElement('div');d.className='wc'+(i?'':' jo')+(open?'':' lock');
   d.innerHTML='<img src="'+CHARS[C.ch].img+'"><div><b>'+C.n+'</b><span>'+(open?C.lv.length+(C.lv.length>1?' مراحل':' مرحلة')+' · ▶ اضغط للعب':C.lv.length?'مسكّرة — خلّصوا '+COUNTRIES[i-1].n+' أول':'قريباً...')+'</span></div>';
   d.onclick=()=>{if(open)startCountry(i);else{d.classList.remove('shake');void d.offsetWidth;d.classList.add('shake');sfx('bad');$('wmsg').textContent='🔒 '+C.n+' مسكّرة'+(C.lv.length?' — خلّصوا '+COUNTRIES[i-1].n+' أول':' — قريباً')}};w.appendChild(d)})}
-function startCountry(ci){curC=ci;LIV=3;PZ=false;ONL=null;if(RM){RM.leave().catch(()=>{});RM=null}$('rc').textContent='';showGame(true);li=COUNTRIES[ci].lv[0];load(li);if(!started){started=true;loop()}}
+function startCountry(ci){curC=ci;LIV=3;PZ=false;ONL=null;if(RM){RM.leave().catch(()=>{});RM=null}showGame(true);li=COUNTRIES[ci].lv[0];load(li);if(!started){started=true;loop()}}
 function winLv(){
  if(ONL){if(li<LEVELS.length-1){li++;load(li)}else{won=true;say('كلكم وصلتوا! 🎉');setTimeout(()=>{won=false;li=0;load(0)},3000)}return}
  const C=COUNTRIES[curC],k=C.lv.indexOf(li);
@@ -518,23 +615,34 @@ function mkPeerRM(code,host){return new Promise((res,rej)=>{
  const R={_c:null,_p:null,_pres:null,peers(){return R._c&&R._c.open?[{isMe:false,presence:R._pres}]:[]},presence(o){if(R._c&&R._c.open)R._c.send(o);return Promise.resolve()},leave(){try{R._c&&R._c.close()}catch(e){}try{R._p.destroy()}catch(e){}return Promise.resolve()}};
  const to=setTimeout(()=>{R.leave();rej({code:'timeout'})},15000);
  const pr=new Peer(host?'kawkab-'+code:undefined);R._p=pr;
- const hook=c=>{R._c=c;c.on('data',d=>{R._pres=d});c.on('close',()=>{R._c=null;R._pres=null;if(!host)say('انقطع الاتصال بالمضيف',300)})};
+ const hook=c=>{R._c=c;c.on('data',d=>{R._pres=d});c.on('close',()=>{R._c=null;R._pres=null;if(!host)say('انقطع الاتصال بالمضيف',300)});const j=()=>{if(R.onjoin){const f=R.onjoin;R.onjoin=null;f()}};if(host){if(c.open)j();else c.on('open',j)}};
  pr.on('error',e=>{clearTimeout(to);rej({code:e.type})});
  if(host){pr.on('open',()=>{clearTimeout(to);res(R)});pr.on('connection',hook)}
  else pr.on('open',()=>{const c=pr.connect('kawkab-'+code,{serialization:'json'});c.on('open',()=>{clearTimeout(to);hook(c);res(R)})})
 })}
+function enterOnline(host){ONL=host?'host':'guest';NH=2;onst('');PZ=false;connecting=false;waitingRoom=false;$('roomBox').hidden=true;$('mk').hidden=false;
+ showGame(true);li=0;load(0);if(!started){started=true;loop()}
+ if(!host)say('بانتظار المضيف...')}
+function cancelRoom(){waitingRoom=false;connecting=false;if(RM){RM.leave().catch(()=>{});RM=null}$('roomBox').hidden=true;$('mk').hidden=false;onst('')}
+const mkCode=()=>{const A='abcdefghjkmnpqrstuvwxyz23456789';let s='';for(let i=0;i<4;i++)s+=A[Math.random()*A.length|0];return s};
+let ROOMCODE='';
 async function goOnline(code,host){
+if(connecting||waitingRoom)return;connecting=true;
 onst('جاري الاتصال...');
 try{
- if(window.Peer)RM=await mkPeerRM(code,host);
- else{const room=window.claude?await window.claude.use('room'):null;if(!room){onst('الأونلاين غير متاح: تأكد من اتصال النت وأعد تحميل الصفحة');return}RM=await room.join('g-'+code)}
-}catch(e){RM=null;const c=e&&e.code;onst(c==='unavailable-id'?'الرمز مستخدم، جرّب مرة ثانية':c==='peer-unavailable'?'ما لقيت الغرفة، تأكد من الرمز':c==='timeout'?'انتهى الوقت، تأكد من النت وجرّب مرة ثانية':'ما قدرت أتصل ('+(c||'')+')');return}
-ONL=host?'host':'guest';NH=2;onst('');PZ=false;
-$('rc').textContent='رمز الغرفة: '+code+(host?' — أعطه لصديقك ولا تسكّر هالتاب':'');
-showGame(true);li=0;load(0);if(!started){started=true;loop()}
-if(!host)say('بانتظار المضيف...')}
-$('mk').onclick=()=>goOnline(Math.random().toString(36).slice(2,6),true);
+  if(window.Peer)RM=await mkPeerRM(code,host);
+  else{const room=window.claude?await window.claude.use('room'):null;if(!room){connecting=false;onst('الأونلاين غير متاح: تأكد من اتصال النت وأعد تحميل الصفحة');return}RM=await room.join('g-'+code)}
+}catch(e){connecting=false;RM=null;const c=e&&e.code;onst(c==='unavailable-id'?'الرمز مستخدم، جرّب مرة ثانية':c==='peer-unavailable'?'ما لقيت الغرفة، تأكد من الرمز':c==='timeout'?'انتهى الوقت، تأكد من النت وجرّب مرة ثانية':'ما قدرت أتصل ('+(c||'')+')');return}
+if(host&&RM._p){connecting=false;waitingRoom=true;ROOMCODE=code;$('rcode').textContent=code.toUpperCase();$('mk').hidden=true;$('roomBox').hidden=false;onst('');RM.onjoin=()=>enterOnline(true);return}
+enterOnline(host)}
+$('mk').onclick=()=>goOnline(mkCode(),true);
+$('cancelRoom').onclick=cancelRoom;
+const copyTxt=async(t,ok)=>{try{await navigator.clipboard.writeText(t);onst(ok)}catch(e){try{prompt('انسخ من هون:',t)}catch(_){}}};
+$('cpCode').onclick=()=>copyTxt(ROOMCODE.toUpperCase(),'تم نسخ الرمز ✅');
+$('cpLink').onclick=()=>copyTxt(location.href.split('#')[0].split('?')[0]+'?r='+ROOMCODE,'تم نسخ رابط الدعوة ✅ ابعته لصديقك');
 $('jn').onclick=()=>{const c=$('code').value.trim().toLowerCase().replace(/[^a-z0-9]/g,'');if(c.length>=3)goOnline(c,false);else onst('اكتب رمز الغرفة')};
+/* فتح رابط دعوة: ?r=رمز */
+try{const q=(new URLSearchParams(location.search).get('r')||'').toLowerCase().replace(/[^a-z0-9]/g,'');if(q.length>=3){go('online');$('code').value=q;$('jn').click()}}catch(e){}
 </script>
 </body>
 </html>
