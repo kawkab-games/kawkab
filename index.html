@@ -154,7 +154,6 @@ body:has(#game:not([hidden])){overflow:hidden}
  <div class="menu">
   <button class="mb main" id="play"><i>▶</i> ابدأ اللعب</button>
   <button class="mb" id="goChars"><i>🎭</i> اختيار الشخصيات</button>
-  <button class="mb" id="goOnline"><i>🌐</i> اللعب أونلاين</button>
   <button class="mb" id="goSet"><i>⚙️</i> الإعدادات</button>
  </div>
  <div class="foot" id="sum"></div>
@@ -192,7 +191,7 @@ body:has(#game:not([hidden])){overflow:hidden}
     <div class="help">رمز غرفتك:</div>
     <div class="rcode" id="rcode">----</div>
     <p class="help">أعطِ الرمز لصديقك وخلّي هالصفحة مفتوحة، اللعبة بتبدأ لحالها أول ما ينضم ✅</p>
-    <div class="row" style="justify-content:center;gap:8px;border:0"><button class="mb" id="cpCode" style="padding:9px 18px"><i>📋</i> نسخ الرمز</button><button class="mb" id="cpLink" style="padding:9px 18px"><i>🔗</i> نسخ رابط الدعوة</button></div>
+    <div class="row" style="justify-content:center;gap:8px;border:0"><button class="mb" id="cpCode" style="padding:9px 18px"><i>📋</i> نسخ الرمز</button><button class="mb" id="cpLink" style="padding:9px 18px"><i>🔗</i> نسخ رابط الدعوة</button><button class="mb" id="shLink" style="padding:9px 18px"><i>📤</i> مشاركة</button></div>
     <p class="help" id="waitMsg" style="color:#ffd54a;font-size:15px">⏳ بانتظار صديقك...</p>
     <button class="mb" id="cancelRoom" style="margin:6px auto 0;padding:8px 18px"><i>✖</i> إلغاء الغرفة</button>
    </div></div>
@@ -245,6 +244,7 @@ body:has(#game:not([hidden])){overflow:hidden}
 <div id="bjump" class="ctl"><button id="bj">⤒</button></div>
 <div id="pad2" class="ctl" hidden><button id="bl2">◀</button><button id="bj2">⤤</button><button id="br2">▶</button></div>
 <div id="gtoast" hidden></div>
+
 <div id="gmenu" hidden><div class="gm">
  <h3>القائمة</h3>
  <div class="mctl"><div class="mlabel">أدوات التحكم</div>
@@ -260,6 +260,13 @@ body:has(#game:not([hidden])){overflow:hidden}
 </div></div>
 </div>
 
+<div id="invM" hidden style="position:fixed;inset:0;z-index:99;background:rgba(8,4,16,.82);display:flex;align-items:center;justify-content:center;padding:16px"><div class="panel" style="width:min(340px,100%);margin:0;text-align:center">
+<h3 style="margin:0 0 4px">👥 العب مع أصدقائك</h3>
+<p class="help">اللعبة تعاونية وأحلى جماعي! ادعُ صديقك وبتبدأوا مع بعض.</p>
+<div style="display:flex;flex-direction:column;gap:9px;margin-top:10px">
+<button class="mb main" id="invGo"><i>👥</i> دعوة الأصدقاء</button>
+<button class="mb" id="invCode"><i>🚪</i> عندي رمز غرفة</button>
+<button class="mb" id="invSolo"><i>▶</i> العب لحالك</button></div></div></div>
 <script>
 const $=id=>document.getElementById(id);
 /* ===== صورة خلفية مرحلة الأردن (البتراء) ===== */
@@ -544,10 +551,10 @@ function toast(m){const t=$('gtoast');t.textContent=m;t.hidden=false;clearTimeou
 function showGame(v){SCR.forEach(s=>$(s).hidden=true);if(!v)go('home');$('game').hidden=!v;$('gmenu').hidden=true;$('mSwitch').hidden=!!ONL;$('pad2').hidden=!(v&&NH>=2&&!ONL);applyPad();if(v){layoutGame();lockLand()}else unlockLand()}
 document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>go(b.dataset.go));
 $('goChars').onclick=()=>go('chars');
-$('goOnline').onclick=()=>go('online');
+
 $('goSet').onclick=()=>{SETFROM='home';go('settings')};
 $('setBack').onclick=()=>{if(SETFROM==='game'){PZ=false;showGame(true)}else go('home')};
-$('play').onclick=()=>{go('world');renderWorld()};
+$('play').onclick=()=>{$('invM').hidden=false};
 function exitGame(){PZ=false;$('gmenu').hidden=true;showGame(false);if(RM){RM.leave().catch(()=>{});RM=null}ONL=null;restoreOff()}
 function openMenu(){if($('game').hidden)return;PZ=!ONL;Object.keys(K).forEach(k=>K[k]=0);Object.keys(JSRC).forEach(k=>JSRC[k]=false);$('gmenu').hidden=false}
 function closeMenu(){$('gmenu').hidden=true;PZ=false}
@@ -655,6 +662,15 @@ $('cancelRoom').onclick=cancelRoom;
 const copyTxt=async(t,ok)=>{try{await navigator.clipboard.writeText(t);onst(ok)}catch(e){try{prompt('انسخ من هون:',t)}catch(_){}}};
 $('cpCode').onclick=()=>copyTxt(ROOMCODE.toUpperCase(),'تم نسخ الرمز ✅');
 $('cpLink').onclick=()=>copyTxt(location.href.split('#')[0].split('?')[0]+'?r='+ROOMCODE,'تم نسخ رابط الدعوة ✅ ابعته لصديقك');
+const inviteUrl=()=>location.href.split('#')[0].split('?')[0]+'?r='+ROOMCODE;
+function shareInvite(){const url=inviteUrl();
+ if(navigator.share){navigator.share({title:'كوكب العرب',text:'تعال نلعب مع بعض! رمز الغرفة: '+ROOMCODE.toUpperCase(),url:url}).catch(()=>{})}
+ else copyTxt(url,'تم نسخ رابط الدعوة ✅ ابعته لصديقك')}
+$('shLink').onclick=shareInvite;
+$('invGo').onclick=async()=>{$('invM').hidden=true;go('online');if(!waitingRoom)await goOnline(mkCode(),true);if(waitingRoom)shareInvite()};
+$('invCode').onclick=()=>{$('invM').hidden=true;go('online')};
+$('invSolo').onclick=()=>{$('invM').hidden=true;go('world');renderWorld()};
+$('invM').onclick=e=>{if(e.target===$('invM'))$('invM').hidden=true};
 $('jn').onclick=()=>{const c=$('code').value.trim().toLowerCase().replace(/[^a-z0-9]/g,'');if(c.length>=3)goOnline(c,false);else onst('اكتب رمز الغرفة')};
 /* فتح رابط دعوة: ?r=رمز */
 try{const q=(new URLSearchParams(location.search).get('r')||'').toLowerCase().replace(/[^a-z0-9]/g,'');if(q.length>=3){go('online');$('code').value=q;$('jn').click()}}catch(e){}
